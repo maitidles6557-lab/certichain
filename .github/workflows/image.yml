@@ -25,6 +25,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
+          file: dockerfile
           push: true
           build-args: VERSION=${{ github.sha }}         # the footer will show the commit
           tags: |

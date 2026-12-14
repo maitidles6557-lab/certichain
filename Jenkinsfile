@@ -3,7 +3,7 @@ pipeline {
     agent any                                        // any Jenkins machine with Docker
 
     environment {
-        IMAGE = '<compte-dockerhub>/certichain-web'
+        IMAGE = 'mohamed0117/certichain-web'
     }
 
     stages {
@@ -11,7 +11,7 @@ pipeline {
             steps { checkout scm }                   // GIT_COMMIT then contains the commit ID
         }
         stage('Construire') {
-            steps { sh 'docker build --build-arg VERSION=$GIT_COMMIT -t $IMAGE:$GIT_COMMIT .' }
+            steps { sh 'docker build -f dockerfile --build-arg VERSION=$GIT_COMMIT -t $IMAGE:$GIT_COMMIT .' }
         }
         stage('Publier') {
             steps {
